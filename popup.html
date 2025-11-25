@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lead Finder Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .start-over {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 13px;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .start-over:hover {
+      color: #000;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    input, select {
+      font-size: 16px;
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      margin: 6px 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #34495e;
+    }
+
+    .leads-section {
+      margin-top: 30px;
+      display: none;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border: 1px solid #ddd;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #eee;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead {
+      background-color: #f1f1f1;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    #leadActions {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #progressContainer {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      height: 20px;
+      margin: 16px auto;
+      background: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #progressBar {
+      width: 0%;
+      height: 100%;
+      background: #4caf50;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="start-over" id="startOver">&#x1F504; START OVER</div>
+
+  <h1>LEAD FINDER TOOL</h1>
+
+  <div class="input-group">
+    <select id="niche">
+      <option value="Roofers">Roofers</option>
+<option value="General Remodelers">General Remodelers</option>
+<option value="Plumbers">Plumbers</option>
+<option value="Electricians">Electricians</option>
+<option value="HVAC (Heating & Air)">HVAC (Heating & Air)</option>
+<option value="Painters">Painters</option>
+<option value="Landscapers & Lawn Care">Landscapers & Lawn Care</option>
+<option value="Fence Installers">Fence Installers</option>
+<option value="Flooring Installers">Flooring Installers</option>
+<option value="Concrete & Foundation Repair">Concrete & Foundation Repair</option>
+<option value="Siding & Window Installers">Siding & Window Installers</option>
+<option value="Gutter Installers & Cleaners">Gutter Installers & Cleaners</option>
+<option value="Pest Control">Pest Control</option>
+<option value="Pool Installers & Maintenance">Pool Installers & Maintenance</option>
+<option value="Pressure Washers">Pressure Washers</option>
+<option value="Garage Door Repair">Garage Door Repair</option>
+<option value="Handymen">Handymen</option>
+<option value="Home Security System Installers">Home Security System Installers</option>
+<option value="Appliance Repair">Appliance Repair</option>
+<option value="Solar Panel Installers">Solar Panel Installers</option>
+<option value="Water Damage Restoration">Water Damage Restoration</option>
+<option value="Mold Remediation">Mold Remediation</option>
+<option value="Crawl Space Encapsulation">Crawl Space Encapsulation</option>
+<option value="Smart Home Installers">Smart Home Installers</option>
+<option value="Chimney Sweep & Fireplace Services">Chimney Sweep & Fireplace Services</option>
+<option value="Septic Services">Septic Services</option>
+<option value="Med Spas">Med Spas</option>
+<option value="Massage Clinics">Massage Clinics</option>
+<option value="Skincare Studios">Skincare Studios</option>
+<option value="Facial Treatment Providers">Facial Treatment Providers</option>
+<option value="Botox & Filler Clinics">Botox & Filler Clinics</option>
+<option value="Laser Hair Removal Studios">Laser Hair Removal Studios</option>
+<option value="Tanning Salons">Tanning Salons</option>
+<option value="Cryotherapy Centers">Cryotherapy Centers</option>
+<option value="Body Sculpting / CoolSculpting">Body Sculpting / CoolSculpting</option>
+<option value="IV Therapy Clinics">IV Therapy Clinics</option>
+<option value="Acupuncture Clinics">Acupuncture Clinics</option>
+<option value="Aromatherapy Clinics">Aromatherapy Clinics</option>
+<option value="Hair Removal (Sugaring, Waxing)">Hair Removal (Sugaring, Waxing)</option>
+<option value="Eyelash Extensions">Eyelash Extensions</option>
+<option value="Brow Tinting & Microblading">Brow Tinting & Microblading</option>
+<option value="Nail Salons">Nail Salons</option>
+<option value="Hair Salons">Hair Salons</option>
+<option value="Barbershops">Barbershops</option>
+<option value="Teeth Whitening Studios">Teeth Whitening Studios</option>
+<option value="Float Tank Centers">Float Tank Centers</option>
+<option value="Saunas & Steam Room Studios">Saunas & Steam Room Studios</option>
+<option value="Residential Realtors">Residential Realtors</option>
+<option value="Real Estate Agents">Real Estate Agents</option>
+<option value="Property Managers">Property Managers</option>
+<option value="Home Staging Services">Home Staging Services</option>
+<option value="Mortgage Brokers">Mortgage Brokers</option>
+<option value="Dentists">Dentists</option>
+<option value="Orthodontists">Orthodontists</option>
+<option value="Oral Surgeons">Oral Surgeons</option>
+<option value="Chiropractors">Chiropractors</option>
+<option value="Physical Therapists">Physical Therapists</option>
+<option value="Occupational Therapists">Occupational Therapists</option>
+<option value="Podiatrists">Podiatrists</option>
+<option value="Dermatologists">Dermatologists</option>
+<option value="Family Doctors">Family Doctors</option>
+<option value="Pediatricians">Pediatricians</option>
+<option value="Audiologists">Audiologists</option>
+<option value="Optometrists & Eye Clinics">Optometrists & Eye Clinics</option>
+<option value="Speech Therapists">Speech Therapists</option>
+<option value="Sleep Clinics">Sleep Clinics</option>
+<option value="Functional Medicine Clinics">Functional Medicine Clinics</option>
+<option value="Hormone Clinics">Hormone Clinics</option>
+<option value="Naturopathic Doctors">Naturopathic Doctors</option>
+<option value="Medical Weight Loss Clinics">Medical Weight Loss Clinics</option>
+<option value="Fertility Clinics">Fertility Clinics</option>
+<option value="Behavioral Health Therapists">Behavioral Health Therapists</option>
+<option value="Addiction Treatment Centers">Addiction Treatment Centers</option>
+<option value="Mobile Car Detailers">Mobile Car Detailers</option>
+<option value="Mobile Mechanics">Mobile Mechanics</option>
+<option value="Pool Cleaners">Pool Cleaners</option>
+<option value="Piano Tuners">Piano Tuners</option>
+<option value="Appliance Installers">Appliance Installers</option>
+<option value="Locksmiths">Locksmiths</option>
+<option value="Tutors">Tutors</option>
+<option value="Mobile IT Support">Mobile IT Support</option>
+<option value="Drone Photography Services">Drone Photography Services</option>
+<option value="Event Planners">Event Planners</option>
+<option value="Personal Chefs">Personal Chefs</option>
+<option value="Local Travel Guides">Local Travel Guides</option>
+<option value="Local Delivery Services">Local Delivery Services</option>
+<option value="Nutritionists / Diet Coaches">Nutritionists / Diet Coaches</option>
+<option value="Therapists / Counselors">Therapists / Counselors</option>
+<option value="Brazilian Jiu-Jitsu (BJJ) Schools">Brazilian Jiu-Jitsu (BJJ) Schools</option>
+<option value="Kickboxing Studios">Kickboxing Studios</option>
+<option value="Karate Schools">Karate Schools</option>
+<option value="Muay Thai Gyms">Muay Thai Gyms</option>
+<option value="MMA Training Gyms">MMA Training Gyms</option>
+<option value="Boxing Gyms">Boxing Gyms</option>
+<option value="Traditional Martial Arts">Traditional Martial Arts</option>
+<option value="Yoga Studios">Yoga Studios</option>
+<option value="Pilates Studios">Pilates Studios</option>
+<option value="Private Personal Training Studios">Private Personal Training Studios</option>
+<option value="Small Group Bootcamps">Small Group Bootcamps</option>
+<option value="Strength & Conditioning Studios">Strength & Conditioning Studios</option>
+<option value="Functional Fitness Gyms">Functional Fitness Gyms</option>
+<option value="Dance Studios">Dance Studios</option>
+<option value="Gymnastics Centers">Gymnastics Centers</option>
+<option value="Trampoline Fitness Studios">Trampoline Fitness Studios</option>
+<option value="Barre Studios">Barre Studios</option>
+<option value="Dog Groomers">Dog Groomers</option>
+<option value="Dog Trainers">Dog Trainers</option>
+<option value="Pet Sitters">Pet Sitters</option>
+<option value="Pet Boarding">Pet Boarding</option>
+<option value="Mobile Vets">Mobile Vets</option>
+<option value="Pet Daycares">Pet Daycares</option>
+<option value="Jewelry & Accessories">Jewelry & Accessories</option>
+      <!-- And so on... -->
+
+    </select>
+    <input type="text" id="location" placeholder="City - i.e. Detroit, MI">
+  </div>
+
+  <button id="search-btn">SEARCH</button>
+
+  <div class="leads-section" id="leadsSection">
+    <h2>CURRENT LEADS</h2>
+    <table id="leadsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Profile</th>
+          <th>Website</th>
+          <th>Phone</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody id="leadsTableTBody"></tbody>
+    </table>
+    <div id="leadActions">
+      <button id="enrichMissingLeads">Fill Missing Info</button>
+      <button id="add-emails-btn">Add Emails</button>
+      <button id="downloadCsvBtn">Download CSV</button>
+    </div>
+  </div>
+
+  <div id="progressContainer">
+    <div id="progressBar"></div>
+  </div>
+
+  <script src="ui.js"></script>
+</body>
+</html>
